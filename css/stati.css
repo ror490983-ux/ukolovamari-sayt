@@ -1,0 +1,111 @@
+/* Оформление раздела «Статьи»: те же цвета и шрифты, что на главной */
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/golos-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/golos-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/golos-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/lora-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/lora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/lora-italic-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(../fonts/lora-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#F7F4EF;--bg-2:#EFE9E0;--ink:#1E2328;--ink-2:#454B52;--muted:#6B7178;--line:#E6DED3;
+  --green:#2F5D50;--green-dark:#244A40;--green-50:#EAF0EC;--terra:#C0704F;--terra-dark:#A65C3D;--terra-50:#F6EAE3;
+  --serif:'Lora',Georgia,'Times New Roman',serif;
+  --sans:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(30,35,40,.04),0 8px 24px rgba(30,35,40,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+@media (min-width:960px){body{font-size:18px}}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--green-dark)}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--ink);margin:0}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+@media (min-width:768px){.wrap{padding:0 32px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:13px 24px;border-radius:12px;border:1.5px solid transparent;font:600 16.5px/1.25 var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s}
+.btn--primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(47,93,80,.2)}
+.btn--primary:hover{background:var(--green-dark);color:#fff}
+.btn--sm{min-height:42px;padding:9px 16px;font-size:15px}
+
+.header{position:sticky;top:0;z-index:20;background:rgba(247,244,239,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header__in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+.logo{font:600 20px/1 var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:none}
+@media (min-width:860px){.nav{display:flex;gap:26px;margin-left:auto;margin-right:12px}.nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15.5px}.nav a:hover{color:var(--green)}}
+
+.crumbs{margin:22px 0 0;font-size:14.5px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.crumbs span{margin:0 6px}
+
+/* Статья */
+.article{max-width:760px;margin:0 auto;padding:28px 0 24px}
+.article__topic{margin:0 0 12px;font-size:14.5px;font-weight:500;color:var(--terra-dark)}
+.article h1{font-size:clamp(30px,2.4vw + 20px,46px);line-height:1.15;letter-spacing:-.01em}
+.article__meta{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
+.article__body{margin-top:32px}
+.article__body p{margin:0 0 1.1em}
+.article__body p.lead{font-size:1.1em;color:var(--ink)}
+.article__body h2{margin:48px 0 16px;font-size:clamp(24px,1.2vw + 19px,31px)}
+.article__body h3{margin:30px 0 10px;font-size:20px;line-height:1.35}
+.article__body strong{font-weight:600}
+.list{margin:0 0 1.2em;padding-left:1.3em}
+.list li{margin-bottom:.5em}
+.list li::marker{color:var(--terra)}
+
+.tldr{margin:0 0 36px;padding:22px 24px;background:#fff;border-radius:16px;box-shadow:var(--shadow);border-left:4px solid var(--green)}
+.tldr__title{margin:0 0 10px!important;font:600 19px/1.3 var(--serif)}
+.tldr .list{margin:0}
+.tldr .list li:last-child{margin-bottom:0}
+
+.voice{position:relative;margin:26px 0;padding:4px 0 0 46px;font:italic 400 19px/1.55 var(--serif)}
+.voice::before{content:"«";position:absolute;left:-2px;top:-10px;font:italic 500 58px/1 var(--serif);color:var(--terra)}
+.voice p{margin:0 0 .5em!important}
+.voice figcaption{font:400 14px/1.4 var(--sans);color:var(--muted)}
+
+.table-wrap{margin:0 0 1.4em;overflow-x:auto;background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#FBF9F6;font-weight:600;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td:last-child{white-space:nowrap;font-weight:600;color:var(--terra-dark)}
+
+.cta-box{margin:40px 0;padding:26px 24px;background:var(--green-50);border-radius:16px}
+.cta-box p{margin:0 0 16px}
+.cta-box__hint{margin:12px 0 0!important;font-size:14.5px;color:var(--muted)}
+
+.author{display:flex;gap:18px;align-items:flex-start;margin:44px 0 0;padding:22px;background:#fff;border-radius:16px;box-shadow:var(--shadow);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.author img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover}
+.author p{margin:0 0 6px}
+.author__name{font:600 19px/1.3 var(--serif)}
+.author__name a{color:var(--ink);text-decoration:none}
+@media (max-width:520px){.author{flex-direction:column}}
+.note{margin:18px 0 0;font-size:14px;color:var(--muted)}
+
+/* Карточки статей */
+.more-articles{max-width:1100px;margin:0 auto;padding:36px 0 72px}
+.more-articles h2{margin-bottom:20px;font-size:26px}
+.list-head{max-width:780px;padding:28px 0 32px}
+.list-head h1{font-size:clamp(30px,2.4vw + 20px,46px);line-height:1.15}
+.list-head .lead{margin:18px 0 0;font-size:1.05em;color:var(--ink-2)}
+.acards{display:grid;gap:16px}
+@media (min-width:720px){.acards{grid-template-columns:1fr 1fr;gap:18px}}
+@media (min-width:1080px){.acards{grid-template-columns:repeat(3,1fr)}}
+.acards--list{margin-bottom:24px}
+.acard{display:flex;flex-direction:column;padding:24px 22px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.acard__topic{margin:0 0 10px;font-size:13.5px;font-weight:600;color:var(--terra-dark)}
+.acard__title{margin:0 0 10px;font:600 20px/1.3 var(--serif)}
+.acard__title a{color:var(--ink);text-decoration:none}
+.acard__title a:hover{color:var(--green)}
+.acard__text{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.acard__meta{margin:auto 0 0;font-size:14px;color:var(--muted)}
+
+.footer{padding:44px 0 40px;background:var(--ink);color:#BDB8B0;font-size:15px}
+.footer__grid{display:grid;gap:20px}
+@media (min-width:860px){.footer__grid{grid-template-columns:1.2fr 1fr 1fr;gap:36px}}
+.footer p{margin:0 0 6px}
+.footer__name{font:600 21px/1.2 var(--serif);color:#fff}
+.footer a{color:#E8E3DB}
