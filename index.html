@@ -887,11 +887,24 @@ textarea.input{min-height:110px;resize:vertical}
 .mcta .btn{width:100%}
 @media (min-width:960px){.mcta{display:none}}
 
+/* Появление при прокрутке: заголовок раздела проявляется снизу вверх, за ним поднимается содержимое.
+   Классы ставит скрипт, только если анимация не отключена в системе. */
+.js .rv-head h2{clip-path:inset(0 0 100% 0);transform:translateY(.3em);transition:clip-path .9s var(--ease),transform .9s var(--ease)}
+.js .rv-head.is-in h2{clip-path:inset(0 0 0 0);transform:none}
+.js .rv-head.is-done h2{clip-path:none}
+.js .rv-head .sub{opacity:0;transform:translateY(10px);transition:opacity .7s var(--ease) .18s,transform .7s var(--ease) .18s}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease) .28s,transform .8s var(--ease) .28s}
+.js .rv-head.is-in .sub,.js .rv.is-in{opacity:1;transform:none}
+/* Пункты, перенесённые из «Узнаёте себя?», коротко подсвечиваются маркером, когда посетитель доходит до формы */
+.checks.is-arrived .check.is-on{animation:arrive 2.4s var(--ease)}
+@keyframes arrive{0%{background-color:rgba(255,229,138,0)}18%,55%{background-color:rgba(255,229,138,.85)}100%{background-color:rgba(255,229,138,0)}}
+.pains-hint b{font-weight:600;color:var(--ink)}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms !important;transition-delay:0s !important;animation:none !important}
 }
-@media print{.header,.mcta,.match,.docview{display:none}.section--dark{background:#fff;color:#000}}
+@media print{.rv,.rv-head h2,.rv-head .sub{opacity:1!important;transform:none!important;clip-path:none!important}.header,.mcta,.match,.docview{display:none}.section--dark{background:#fff;color:#000}}
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -1749,7 +1762,7 @@ textarea.input{min-height:110px;resize:vertical}
             </div>
           </div>
           <fieldset class="field" style="border:0;padding:0;margin-inline:0;min-width:0">
-            <legend class="flabel" style="padding:0;margin-bottom:8px;font-weight:600;font-size:15.5px">Что беспокоит больше всего <small>(то, что вы отметили выше, уже здесь)</small></legend>
+            <legend class="flabel" style="padding:0;margin-bottom:8px;font-weight:600;font-size:15.5px">Что беспокоит больше всего <small class="pains-hint" id="pains-hint">(можно выбрать несколько)</small></legend>
             <div class="checks">
               <label class="check"><input type="checkbox" name="pains[]" value="Без меня бизнес встаёт" data-i="0"><span>Без меня бизнес встаёт</span></label>
               <label class="check"><input type="checkbox" name="pains[]" value="Проще сделать самому, чем объяснять и переделывать" data-i="1"><span>Проще сделать самому, чем объяснять и переделывать</span></label>
@@ -1901,10 +1914,22 @@ textarea.input{min-height:110px;resize:vertical}
     matchCount.textContent = n;
     matchActive = n > 0;
     match.classList.toggle('is-active', matchActive);
+    hint.innerHTML = n ? '(вы отметили выше: <b>' + n + '</b>, они уже здесь)' : '(можно выбрать несколько)';
+    try { sessionStorage.setItem('pains', boxes.filter(function (x) { return x.checked; }).map(function (x) { return x.dataset.i; }).join(',')); } catch (e) {}
     updateCta();
   }
+  var hint = $('#pains-hint');
   cards.forEach(function (c) { c.addEventListener('click', function () { setPain(+c.dataset.i, c.getAttribute('aria-pressed') !== 'true'); }); });
   boxes.forEach(function (b) { b.addEventListener('change', function () { setPain(+b.dataset.i, b.checked); }); });
+  // Когда посетитель с отметками переходит к форме, перенесённые пункты коротко подсвечиваются
+  var checksBox = $('.checks'), arriving = false;
+  $$('a[href="#zapis"]').forEach(function (a) { a.addEventListener('click', function () { arriving = matchActive; }); });
+  function arrive() {
+    if (!arriving) return;
+    arriving = false;
+    checksBox.classList.remove('is-arrived'); void checksBox.offsetWidth; checksBox.classList.add('is-arrived');
+    setTimeout(function () { checksBox.classList.remove('is-arrived'); }, 2600);
+  }
 
   // Блок «На каком вы этапе»: вкладки на компьютере, аккордеон на телефоне
   var tabs = $$('.tab'), stages = $$('.stage');
@@ -1949,10 +1974,13 @@ textarea.input{min-height:110px;resize:vertical}
     var watch = { hero: $('#hero-actions'), form: $('#zapis'), pains: $('#uznaete') };
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { seen[en.target.getAttribute('data-watch')] = en.isIntersecting; });
+      if (seen.form) setTimeout(arrive, 500);
       updateCta();
     });
     Object.keys(watch).forEach(function (k) { watch[k].setAttribute('data-watch', k); io.observe(watch[k]); });
   }
+  // Отметки сохраняются, пока открыта вкладка: можно уйти читать статью и вернуться
+  try { (sessionStorage.getItem('pains') || '').split(',').forEach(function (i) { if (i !== '') setPain(+i, true); }); } catch (e) {}
 
   // Доска «после»: красные стрелки стираются, зелёные дорисовываются; «было» зачёркивается.
   // Цифры в клетках «Кто я» досчитываются до своего значения.
@@ -1985,6 +2013,23 @@ textarea.input{min-height:110px;resize:vertical}
       entries.forEach(function (en) { if (en.isIntersecting) { nio.unobserve(en.target); countUp(en.target); } });
     }, { threshold: 0.6 });
     nums.forEach(function (el) { nio.observe(el); });
+
+    // Заголовки разделов проявляются при прокрутке, за ними поднимается содержимое раздела
+    var rvs = [];
+    $$('.section .section__head').forEach(function (h) {
+      h.classList.add('rv-head'); rvs.push(h);
+      var next = h.nextElementSibling;
+      if (next && next.tagName !== 'DIALOG' && next.tagName !== 'SCRIPT') { next.classList.add('rv'); rvs.push(next); }
+    });
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; rio.unobserve(el);
+        el.classList.add('is-in');
+        if (el.classList.contains('rv-head')) setTimeout(function () { el.classList.add('is-done'); }, 1000);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    rvs.forEach(function (el) { rio.observe(el); });
   }
 
   // Форма заявки
