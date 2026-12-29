@@ -1,133 +1,106 @@
-/* Статьи и документы: тот же мир маркерной доски, что на главной (tools/redesign/board.css) */
+/* Статьи и документы: та же «строгая доска», что на главной (tools/redesign/board.css) */
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/golos-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/golos-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Golos Text';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fonts/golos-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'Pangolin';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/pangolin-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:'Pangolin';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/pangolin-latin.woff2) format('woff2');unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
-/* Мир: белая маркерная доска в алюминиевой рамке.
-   Чёрный маркер — текст и контуры, красный — проблема, синий — пометки Марины,
-   зелёный — то, что меняется к лучшему. Жёлтые магниты держат фото и листы. */
+/* Строгая доска: белое поле, чёрный текст, тонкие линии. Те же правила, что в tools/redesign/board.css */
 :root{
-  --board:#F5F7F6;       /* эмаль доски, холодный белый */
-  --paper:#FFFFFF;       /* лист под магнитом */
-  --alu:#A9B0B4;         /* алюминиевая рамка */
-  --alu-hi:#D3D8DA;
-  --alu-lo:#7F878C;
-  --ink:#1B1D22;         /* чёрный маркер */
-  --ink-2:#363A42;       /* тот же маркер, второй план */
-  --red:#C62828;         /* проблема, стрелки к «вам» */
-  --blue:#1F4FD1;        /* ссылки, пометки Марины */
-  --green:#13804A;       /* что меняется к лучшему */
-  --magnet:#F2C230;
-  --hand:'Pangolin','Golos Text',sans-serif;
+  --board:#FFFFFF;
+  --panel:#F3F4F2;
+  --ink:#1B1D22;
+  --ink-2:#3F434B;
+  --line:#1B1D22;
+  --line-soft:rgba(27,29,34,.16);
+  --red:#C62828;
+  --blue:#1F4FD1;
+  --green:#13804A;
   --sans:'Golos Text',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
-  --frame:6px;
-  --tray:14px;
   --header-h:60px;
 }
-@media (min-width:960px){:root{--frame:12px;--tray:20px;--header-h:68px}}
+@media (min-width:960px){:root{--header-h:72px}}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);scrollbar-color:var(--alu) var(--board);background:var(--alu)}
-body{margin:0;color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;caret-color:var(--blue);
-  background-color:var(--board);
-  /* едва видные разводы стёртого маркера */
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1600' viewBox='0 0 1200 1600'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='18'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='none' stroke-linecap='round'%3E%3Cpath d='M40 520c180-40 360-30 520 10' stroke='%231B1D22' stroke-opacity='.016' stroke-width='46'/%3E%3Cpath d='M760 720c120-30 250-20 360 20' stroke='%231F4FD1' stroke-opacity='.016' stroke-width='40'/%3E%3Cpath d='M80 1180c160 30 330 20 470-30' stroke='%231B1D22' stroke-opacity='.014' stroke-width='54'/%3E%3Cpath d='M820 1420c90-20 200-10 290 30' stroke='%23C62828' stroke-opacity='.014' stroke-width='36'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:1200px 1600px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);scrollbar-color:#A3A8AE var(--board);background:var(--board)}
+body{margin:0;color:var(--ink);background:var(--board);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;caret-color:var(--blue)}
 @media (min-width:960px){body{font-size:18px}}
-/* рамка и полка-лоток поверх страницы */
-body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;border:var(--frame) solid var(--alu);border-bottom-width:var(--tray);
-  box-shadow:inset 0 0 0 1px var(--alu-lo),inset 0 3px 8px -2px rgba(27,29,34,.18)}
-body::after{content:"";position:fixed;z-index:91;pointer-events:none;right:calc(var(--frame) + 28px);bottom:calc(var(--tray) - 9px);width:132px;height:12px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='12' viewBox='0 0 132 12'%3E%3Crect x='0' y='2' width='34' height='8' rx='3' fill='%23202227'/%3E%3Crect x='30' y='2.5' width='9' height='7' rx='2' fill='%23C62828'/%3E%3Crect x='48' y='2' width='34' height='8' rx='3' fill='%23202227'/%3E%3Crect x='78' y='2.5' width='9' height='7' rx='2' fill='%231F4FD1'/%3E%3Crect x='96' y='2' width='28' height='8' rx='3' fill='%23202227'/%3E%3Crect x='120' y='2.5' width='9' height='7' rx='2' fill='%2313804A'/%3E%3C/svg%3E") no-repeat}
-@media (max-width:959px){body::after{width:88px;background-size:132px 12px;right:calc(var(--frame) + 14px)}}
 ::selection{background:#FFE58A;color:var(--ink)}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1.5px}
-a:hover{text-decoration-thickness:2.5px}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
 h1,h2,h3,h4{font-family:var(--sans);margin:0;color:var(--ink);text-wrap:balance}
-:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:3px}
-.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 calc(var(--frame) + 16px)}
-@media (min-width:768px){.wrap{padding:0 calc(var(--frame) + 32px)}}
-/* Кнопки: чёрная магнитная полоса */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 24px;border:2px solid var(--ink);border-radius:4px;
-  font:600 17px/1.25 var(--sans);text-align:center;text-decoration:none;cursor:pointer;
-  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s,color .2s}
-.btn--primary{background:var(--ink);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 3px rgba(27,29,34,.22),0 6px 14px -6px rgba(27,29,34,.4)}
-.btn--primary:hover{color:#fff;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 4px rgba(27,29,34,.2),0 12px 22px -8px rgba(27,29,34,.45)}
-.btn--primary:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(27,29,34,.3)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 20px}
+@media (min-width:768px){.wrap{padding:0 40px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 26px;border:1.5px solid var(--ink);border-radius:2px;
+  font:600 16.5px/1.25 var(--sans);text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn--primary{background:var(--ink);color:#fff}
+.btn--primary:hover{color:#fff;background:#3A3E46;border-color:#3A3E46}
+.btn--primary:active{background:#000}
 .btn--ghost,.btn--outline-light{background:transparent;color:var(--ink)}
-.btn--ghost:hover,.btn--outline-light:hover{color:var(--ink);background:rgba(27,29,34,.05)}
+.btn--ghost:hover,.btn--outline-light:hover{color:var(--ink);background:rgba(27,29,34,.06)}
 .btn--light{background:#fff;color:var(--ink);border-color:#fff}
 .btn--light:hover{color:var(--ink);background:#FFE58A;border-color:#FFE58A}
-.btn--sm{min-height:44px;padding:9px 18px;font-size:15.5px}
+.btn--sm{min-height:44px;padding:9px 18px;font-size:15px}
 .btn--block{display:flex;width:100%}
-.btn .ic{width:22px;height:22px}
-.btn[disabled]{opacity:.6;cursor:progress;transform:none}
-.header{position:sticky;top:0;z-index:50;background:var(--board);transition:box-shadow .2s}
-.header.is-scrolled{box-shadow:0 1px 0 var(--ink),0 6px 12px -10px rgba(27,29,34,.4)}
-.header__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h);padding-top:var(--frame)}
-.logo{font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn .ic{width:20px;height:20px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.header{position:sticky;top:0;z-index:50;background:var(--board);border-bottom:1px solid var(--line-soft);transition:border-color .2s}
+.header.is-scrolled{border-bottom-color:var(--line)}
+.header__in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--header-h)}
+.logo{font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo:hover{color:var(--ink)}
 .nav{display:none}
-.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15.5px;padding:6px 0;background:linear-gradient(var(--blue),var(--blue)) no-repeat 0 100%/0 2px;transition:background-size .3s var(--ease)}
-.nav a:hover{background-size:100% 2px}
+.nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/0 1px;transition:background-size .3s var(--ease)}
+.nav a:hover{background-size:100% 1px}
 @media (min-width:900px){.nav{display:flex;gap:26px;margin-left:auto;margin-right:20px}}
-@media (max-width:420px){.header .btn--sm{padding:8px 14px;font-size:15px}}
+@media (max-width:420px){.header .btn--sm{padding:8px 14px;font-size:14.5px}.logo{font-size:15px}}
 
-.crumbs{margin:26px 0 0;font-size:14.5px;color:var(--ink-2)}
+.crumbs{margin:28px 0 0;font-size:14px;color:var(--ink-2)}
 .crumbs a{color:var(--ink-2)}
 .crumbs span{margin:0 6px}
 
-/* Статья: лист на доске, текст чёрным маркером, пометки Марины синим */
+/* Статья */
 .article{max-width:740px;margin:0 auto;padding:30px 0 32px}
-.article h1{font-weight:800;font-size:clamp(34px,2.6vw + 22px,58px);line-height:1.04;letter-spacing:-.03em}
-.article__meta{margin:18px 0 0;font-size:14.5px;color:var(--ink-2)}
+.article h1{font-weight:800;font-size:clamp(34px,2.6vw + 22px,58px);line-height:1.04;letter-spacing:-.034em}
+.article__meta{margin:20px 0 0;padding-bottom:22px;border-bottom:1px solid var(--line);font:600 12.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
 .article__body{margin-top:36px}
 .article__body p{margin:0 0 1.1em}
 .article__body p.lead{font-size:1.12em;line-height:1.55;color:var(--ink)}
-.article__body h2{margin:56px 0 16px;font-weight:800;font-size:clamp(26px,1.3vw + 20px,36px);line-height:1.1;letter-spacing:-.025em}
-.article__body h2::before{content:"";display:block;width:44px;height:4px;margin-bottom:18px;border-radius:2px;background:var(--red)}
+.article__body h2{margin:60px 0 16px;padding-top:24px;border-top:1px solid var(--line-soft);font-weight:700;font-size:clamp(26px,1.3vw + 20px,36px);line-height:1.1;letter-spacing:-.028em}
 .article__body h3{margin:32px 0 10px;font-size:20px;line-height:1.35;font-weight:700}
 .article__body strong{font-weight:700}
 .list{margin:0 0 1.2em;padding-left:1.3em}
 .list li{margin-bottom:.5em}
 .list li::marker{color:var(--red)}
 
-/* Коротко: лист под двумя магнитами */
-.tldr{position:relative;margin:0 0 40px;padding:30px 22px 22px;background:var(--paper);
-  box-shadow:0 1px 1px rgba(27,29,34,.1),0 12px 22px -14px rgba(27,29,34,.4)}
-.tldr::before,.tldr::after{content:"";position:absolute;top:-10px;width:22px;height:22px;border-radius:50%;
-  background:radial-gradient(circle at 34% 30%,#FFE98F 0 18%,var(--magnet) 46%,#C99A12 100%);box-shadow:0 2px 3px rgba(27,29,34,.28),0 5px 8px -3px rgba(27,29,34,.2)}
-.tldr::before{left:24px}
-.tldr::after{right:24px}
-@media (min-width:768px){.tldr{padding:34px 32px 26px}}
-.tldr__title{margin:0 0 10px!important;font:400 22px/1.2 var(--hand);color:var(--blue)}
+/* Коротко */
+.tldr{margin:0 0 44px;padding:24px 22px 22px;background:var(--panel);border:1px solid var(--line)}
+@media (min-width:768px){.tldr{padding:30px 32px 26px}}
+.tldr__title{margin:0 0 12px!important;font:600 12.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 .tldr .list{margin:0}
 .tldr .list li:last-child{margin-bottom:0}
 
-/* Голос участника интервью: синий маркер */
-.voice{margin:30px 0;padding:0 0 0 20px;border-left:3px solid var(--blue)}
-.voice p{margin:0 0 .5em!important;font:400 21px/1.4 var(--hand);color:var(--blue)}
+/* Голос участника интервью */
+.voice{margin:34px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.voice p{margin:0 0 .5em!important;font:500 19px/1.45 var(--sans);letter-spacing:-.008em;color:var(--ink)}
+.voice+.voice{margin-top:-34px;border-top:0;padding-top:4px}
 .voice figcaption{font:400 14px/1.4 var(--sans);color:var(--ink-2)}
 
-/* Таблица: клетки, начерченные маркером */
-.table-wrap{margin:0 0 1.4em;overflow-x:auto;border:2px solid var(--ink);background:var(--paper)}
+/* Таблица */
+.table-wrap{margin:0 0 1.4em;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;font-variant-numeric:tabular-nums}
-th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1.5px solid var(--ink)}
-th{font-weight:700;color:var(--ink);border-bottom-width:2px}
+th,td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line-soft)}
+th{font:600 12.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);border-bottom-color:var(--line)}
 tr:last-child td{border-bottom:0}
 td:last-child{white-space:nowrap;font-weight:700;color:var(--red)}
 
-.cta-box{margin:44px 0;padding:26px 0 0;border-top:2px solid var(--ink)}
+.cta-box{margin:48px 0;padding:28px 0 0;border-top:1px solid var(--line)}
 .cta-box p{margin:0 0 18px}
 .cta-box__hint{margin:14px 0 0!important;font-size:14.5px;color:var(--ink-2)}
 
-/* Автор: фото на магните */
-.author{display:flex;gap:22px;align-items:flex-start;margin:48px 0 0;padding-top:28px;border-top:2px solid var(--ink);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
-.author img{flex:none;width:96px;height:96px;object-fit:cover;border:5px solid #fff;transform:rotate(-2deg);
-  box-shadow:0 1px 1px rgba(27,29,34,.12),0 8px 14px -8px rgba(27,29,34,.45)}
+/* Автор */
+.author{display:flex;gap:22px;align-items:flex-start;margin:52px 0 0;padding-top:28px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+.author img{flex:none;width:96px;height:96px;object-fit:cover}
 .author p{margin:0 0 6px}
 .author__name{font-weight:800;font-size:20px;letter-spacing:-.015em}
 .author__name a{color:var(--ink);text-decoration:none}
@@ -136,34 +109,33 @@ td:last-child{white-space:nowrap;font-weight:700;color:var(--red)}
 
 /* Документы: только чтение, ровный текст */
 .doc h1{font-size:clamp(30px,2vw + 22px,46px)}
-.doc .article__body h2::before{display:none}
 .doc .article__body h2{margin-top:44px;font-size:clamp(22px,.8vw + 18px,28px)}
 
 /* Списки статей */
 .more-articles{max-width:1100px;margin:0 auto;padding:40px 0 80px}
-.more-articles h2{margin-bottom:22px;font-weight:800;font-size:clamp(26px,1.4vw + 20px,36px);letter-spacing:-.025em}
-.more-articles > p{margin:22px 0 0;font:400 21px/1.3 var(--hand)}
-.list-head{max-width:800px;padding:30px 0 36px}
-.list-head h1{font-weight:800;font-size:clamp(34px,2.8vw + 22px,62px);line-height:1.03;letter-spacing:-.032em}
+.more-articles h2{margin-bottom:24px;font-weight:700;font-size:clamp(26px,1.4vw + 20px,36px);letter-spacing:-.028em}
+.more-articles > p{margin:24px 0 0;font:600 17px/1.3 var(--sans)}
+.list-head{max-width:800px;padding:30px 0 40px}
+.list-head h1{font-weight:800;font-size:clamp(34px,2.8vw + 22px,62px);line-height:1.03;letter-spacing:-.034em}
 .list-head .lead{margin:20px 0 0;font-size:1.05em;color:var(--ink-2)}
-.acards{display:grid;gap:0}
+.acards{display:grid;gap:0;border-top:1px solid var(--line)}
 @media (min-width:720px){.acards{grid-template-columns:1fr 1fr;column-gap:48px}}
 @media (min-width:1080px){.acards{grid-template-columns:repeat(3,1fr)}}
 .acards--list{margin-bottom:24px}
-.acard{display:flex;flex-direction:column;padding:22px 0 26px;border-top:2px solid var(--ink)}
-.acard__topic{font:400 17px/1.2 var(--hand);color:var(--blue)}
+.acard{display:flex;flex-direction:column;padding:24px 0 26px;border-bottom:1px solid var(--line-soft)}
+.acard__topic{margin-bottom:8px;font:600 12.5px/1.35 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .acard__title{margin:0 0 10px;font-size:20px;line-height:1.3;font-weight:700}
-.acard__title a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--blue),var(--blue)) no-repeat 0 100%/0 2px;transition:background-size .35s var(--ease)}
-.acard__title a:hover{background-size:100% 2px}
+.acard__title a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 100%/0 1.5px;transition:background-size .35s var(--ease)}
+.acard__title a:hover{background-size:100% 1.5px}
 .acard__text{margin:0 0 12px;font-size:15.5px;line-height:1.55;color:var(--ink-2)}
 .acard__meta{margin:auto 0 0;font-size:14px;color:var(--ink-2)}
 
-/* Подвал на доске */
-.footer{padding:44px 0 calc(var(--tray) + 36px);border-top:2px solid var(--ink);font-size:15px;color:var(--ink-2)}
+/* Подвал */
+.footer{padding:44px 0 36px;border-top:1px solid var(--line);font-size:15px;color:var(--ink-2)}
 .footer__grid{display:grid;gap:22px}
 @media (min-width:860px){.footer__grid{grid-template-columns:1.2fr 1fr 1fr;gap:40px}}
 .footer p{margin:0 0 6px}
-.footer__name{font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink)}
+.footer__name{font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
-@media print{body::before,body::after,.header{display:none}body{background:#fff}}
+@media print{.header{display:none}}
